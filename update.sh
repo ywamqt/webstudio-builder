@@ -48,6 +48,7 @@ fi
 echo "Building..."
 pnpm i && pnpm build
 LOCAL_DEV_START_BUILDER=false pnpm dev
+pnpm --filter=@webstudio-is/prisma-client migrations migrate --dev --cwd ../../apps/builder
 
 echo "Restarting WSTD Service..."
 service wstd restart
