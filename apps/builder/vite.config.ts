@@ -1,7 +1,7 @@
 import path, { resolve } from "node:path";
 import { defineConfig, loadEnv } from "vite";
 import { vitePlugin as remix } from "@remix-run/dev";
-import { vercelPreset } from "@vercel/remix/vite";
+//import { vercelPreset } from "@vercel/remix/vite"; // m8jj
 import pc from "picocolors";
 
 import { builderDevCors } from "./dev/cors";
@@ -37,7 +37,7 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [
       remix({
-        presets: [vercelPreset()],
+        //presets: [vercelPreset()], // m8jj
         future: {
           v3_lazyRouteDiscovery: false,
           v3_relativeSplatPath: false,

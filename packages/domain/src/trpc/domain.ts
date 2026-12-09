@@ -106,6 +106,14 @@ export const domainRouter = router({
             },
             ctx
           );
+          
+          /* Added by m8jj */
+          await ctx.postgrest.client
+              .from("Build")
+              .update({ publishStatus: "PUBLISHED" })
+              .eq("id", result.build.id);
+          /* ------ */
+          
           return {
             success: true as const,
             buildId: result.build.id,
