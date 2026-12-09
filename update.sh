@@ -47,6 +47,7 @@ fi
 
 echo "Building..."
 pnpm i && pnpm build
+LOCAL_DEV_START_BUILDER=false pnpm dev
 
 echo "Restarting WSTD Service..."
 service wstd restart

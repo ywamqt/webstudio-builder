@@ -1,7 +1,7 @@
 import path, { resolve } from "node:path";
 import { defineConfig, loadEnv, type CorsOptions } from "vite";
 import { vitePlugin as remix } from "@remix-run/dev";
-import { vercelPreset } from "@vercel/remix/vite";
+//import { vercelPreset } from "@vercel/remix/vite"; // m8jj
 import type { IncomingMessage } from "node:http";
 import pc from "picocolors";
 
@@ -41,7 +41,7 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [
       remix({
-        presets: [vercelPreset()],
+        //presets: [vercelPreset()], // m8jj
         future: {
           v3_lazyRouteDiscovery: false,
           v3_relativeSplatPath: false,
@@ -137,8 +137,7 @@ export default defineConfig(({ mode }) => {
     },
     server: {
       // Service-to-service OAuth token call requires a specified host for the wstd.dev domain
-      // host: "wstd.dev", // ORIGINAL
-      host: "0.0.0.0", // Added by m8jj to bind the server to the WAN interface properly
+      host: "wstd.dev",
       proxy: {
         "/collab-relay": {
           target: multiplayerRelayProxyTarget,

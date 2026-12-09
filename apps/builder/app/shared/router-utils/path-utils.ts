@@ -54,7 +54,8 @@ export const builderUrl = ({
   const url = new URL(builderPath(link), authServerOrigin);
 
   const fragments = url.host.split(".");
-  if (fragments.length <= 3) {
+  // if (fragments.length <= 3) { // m8jj
+  if (fragments.length <= 2) {
     fragments.splice(0, 0, "p-" + projectId);
   } else {
     // staging | development branches
